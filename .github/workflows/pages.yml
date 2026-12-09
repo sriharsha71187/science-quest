@@ -1,0 +1,33 @@
+# Deploys Science Quest to GitHub Pages, the same way as GeoBee Quest.
+# The site is served from the gh-pages branch (Settings → Pages → Deploy from
+# a branch → gh-pages / root); this workflow mirrors main → gh-pages on every
+# push, so a push to main is all it takes to update the live site.
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Never deploy a broken question, a broken lab, a dropped fact id
+      # (which would orphan saved progress) or a syntax error.
+      - name: Validate content and code
+        run: |
+          for f in js/*.js tools/*.js; do node --check "$f"; done
+          node tools/validate.js
+      - name: Publish main to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git push --force origin HEAD:gh-pages
