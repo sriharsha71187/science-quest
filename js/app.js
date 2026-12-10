@@ -75,7 +75,20 @@
       <span class="art" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="emo">${L.icon}</span></span>
       <span class="mtext"><span class="mtitle">${L.title}</span><span class="tease">${esc(big ? L.wonder : g.tease || teaser(L))}</span>${status}</span>${big ? `<span class="go-pill">${m && !m.done ? "Keep going" : "Start"} →</span>` : ""}</button>`);
     c.addEventListener("click", () => go("lesson", { id }));
+    tilt(c);
     return c;
+  }
+  // cards lean toward the pointer, and the picture floats a little in front
+  const fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function tilt(c) {
+    if (!fine || window.Lab.reduced()) return;
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); c.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+      c.style.setProperty("--px", (x * 14).toFixed(1) + "px"); c.style.setProperty("--py", (y * 10).toFixed(1) + "px");
+      c.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(0) + "%"); c.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(0) + "%");
+    });
+    c.addEventListener("pointerleave", () => { ["--rx", "--ry", "--px", "--py"].forEach((k) => c.style.removeProperty(k)); });
   }
   function home() {
     const all = St.all(), done = ORDER.filter((id) => all[id] && all[id].done).length;
@@ -83,8 +96,23 @@
       <button class="ghost-btn" type="button" aria-label="Settings for grown-ups"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></header>`);
     head.querySelector(".ghost-btn").addEventListener("click", () => go("settings"));
     app.append(head);
-    app.append(el(`<h1 class="hello">What do you want to explore?</h1>`));
-    app.append(el(`<p class="sub">${done ? `You've explored ${done} of ${ORDER.length}. Pick anything that makes you curious!` : "Every lesson is an experiment you run yourself. Pick anything that makes you curious!"}</p>`));
+    const hero = el(`<section class="hero"><div class="hero-copy"><h1 class="hello">What do you want to explore?</h1>
+      <p class="sub">${done ? `You've explored ${done} of ${ORDER.length}. Pick anything that makes you curious!` : "Every lesson is an experiment you run yourself. Pick anything that makes you curious!"}</p>
+      <p class="hero-hint">Spin the island, then tap a place to visit it.</p></div><div class="hero-stage"></div></section>`);
+    app.append(hero);
+    const toShelf = (sid) => {
+      const sec = document.getElementById("shelf-" + sid); if (!sec) return;
+      sec.scrollIntoView({ behavior: window.Lab.reduced() ? "auto" : "smooth", block: "start" });
+      sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash"); sfx("pop");
+    };
+    const stageBox = hero.querySelector(".hero-stage");
+    let stopIsland = null;
+    if (window.Sq3D && window.Sq3D.ok() && window.Hero3D) { try { stopIsland = window.Hero3D.mount(stageBox, SHELVES, toShelf); } catch (e) { console.error(e); stageBox.innerHTML = ""; } }
+    if (stopIsland) cleanup.push(stopIsland);
+    else {
+      hero.classList.add("flat"); hero.querySelector(".hero-hint").textContent = "Tap a shelf to jump to it.";
+      SHELVES.forEach((s) => { const b = el(`<button type="button" class="itag flat" style="--tint:${s.tint};--ink:${s.ink}"><span aria-hidden="true">${s.icon}</span> ${s.name}</button>`); b.addEventListener("click", () => toShelf(s.id)); stageBox.append(b); });
+    }
 
     const last = St.last(), lm = last && St.mod(last);
     const keep = lm && !lm.done;
@@ -94,7 +122,7 @@
     app.append(feat);
 
     for (const s of SHELVES) {
-      const sec = el(`<section class="shelf" style="--tint:${s.tint};--ink:${s.ink}"><h2><span class="shelf-icon" aria-hidden="true">${s.icon}</span>${s.name}</h2><div class="row"></div></section>`);
+      const sec = el(`<section class="shelf" id="shelf-${s.id}" style="--tint:${s.tint};--ink:${s.ink}"><h2><span class="shelf-icon" aria-hidden="true">${s.icon}</span>${s.name}</h2><div class="row"></div></section>`);
       s.labs.forEach((id) => sec.querySelector(".row").append(card(id)));
       app.append(sec);
     }
@@ -133,8 +161,10 @@
     function show(n) {
       if (n < 0) return;
       stopSim(); V.hush(); next.classList.remove("glow");
+      const dir = n >= at ? "fwd" : "back";
       at = n; St.step(id, n);
-      stage.innerHTML = ""; stage.className = "lstage s" + n;
+      stage.innerHTML = ""; stage.className = "lstage s" + n; stage.dataset.dir = dir;
+      void stage.offsetWidth; stage.classList.add("enter");
       [wonder, predict, explore, bigIdea, think, tryIt][n]();
       refresh();
       window.scrollTo({ top: 0 });

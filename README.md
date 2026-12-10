@@ -17,6 +17,17 @@ runtime, and free to host.
 
 Everything can be read aloud (built-in browser speech).
 
+## 3D
+
+The home screen is a small 3D island he can spin, with one landmark per
+shelf. Day & Night Spinner, Moon Phase Finder and Particle Party are real 3D
+models: a lit, spinning Earth with "you" standing on it; the Moon orbiting
+Earth with a live view of it from Earth; and a glass box of particles he can
+turn around. Without WebGL these fall back to the original 2D versions.
+
+three.js is vendored as `js/vendor/three.min.js`, trimmed to the classes
+listed in `tools/three-entry.js`. Rebuild it with `tools/build-three.sh`.
+
 ## Lessons
 
 - **Living Things:** Sprout Lab, Food Chain Builder, Beak Buffet, Heartbeat Lab
@@ -45,6 +56,8 @@ It's a static site with no build step.
   explanation, try-at-home idea, and linked question ids.
 - `js/modules.js`: the shelves, and for each lesson the mission, the big idea,
   the key words and the card teaser.
+- `js/sq3d.js`, `js/hero3d.js`, `js/labs-3d.js`: the 3D helpers, the home
+  island, and the 3D versions of three labs.
 - `js/data.js`: the question bank used in "Think" steps, as
   `[id, grade, question, answer, [3 wrong choices], explanation]`.
 
