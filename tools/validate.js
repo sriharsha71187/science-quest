@@ -9,7 +9,7 @@ global.localStorage = { getItem: () => null, setItem: () => {} };
 global.performance = { now: () => 0 };
 const fs = require("fs"), path = require("path");
 const js = path.join(__dirname, "..", "js");
-for (const f of ["data.js", "store.js", "labs-core.js", "labs-life.js", "labs-earth.js", "labs-matter.js", "labs-energy.js", "labs-3d.js", "modules.js"])
+for (const f of ["data.js", "store.js", "sq3d.js", "labs-core.js", "labs-life.js", "labs-earth.js", "labs-matter.js", "labs-energy.js", "labs-3d.js", "labs3d-earth.js", "labs3d-energy.js", "labs3d-life.js", "labs3d-matter.js", "modules.js"])
   eval(fs.readFileSync(path.join(js, f), "utf8"));
 const D = window.SQ_DATA, LABS = window.LABS, GUIDE = window.MODULE_GUIDE, SHELVES = window.SHELVES;
 const errors = [];

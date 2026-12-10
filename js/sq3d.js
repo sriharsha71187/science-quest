@@ -168,5 +168,95 @@ window.Sq3D = (function () {
     return () => { elm.removeEventListener("pointerdown", pd); elm.removeEventListener("pointermove", pm); elm.removeEventListener("pointerup", pu); elm.removeEventListener("pointercancel", pu); };
   }
 
-  return { ok, view, earthTexture, cloudTexture, moonTexture, glow, stars, planet, dragTurn, rng, reduced };
+  // ------------------------------------------------------------- dioramas
+  /* A lab scene on a little table: soft daylight with shadows, a camera he can
+   * turn a little by dragging (so it feels like a real model), helpers to build
+   * toy-like shapes, and HTML labels that follow 3D objects.
+   *   const d = Sq3D.stage(box, { label, bg, target:[x,y,z], dist, yaw, pitch, fov, turn })
+   *   d.box(w,h,d,color) d.sph(r,color) d.cyl(rTop,rBot,h,color) d.cone(r,h,color)
+   *   d.put(parent, mesh, x,y,z)   d.tag(obj, text, dy) → label element
+   */
+  function stage(box, o) {
+    o = o || {};
+    const v = view(box, { fov: o.fov || 35, bg: o.bg != null ? o.bg : 0xeaf6ff, label: o.label });
+    const T = v.T, R = v.renderer;
+    R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+    v.hemi = new T.HemisphereLight(0xf2f8ff, 0x8a9a7a, o.hemi != null ? o.hemi : 1.25); v.scene.add(v.hemi);
+    const sun = (v.sun = new T.DirectionalLight(0xfff3dc, o.sunI != null ? o.sunI : 2.1));
+    sun.position.set(-4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    const sc = sun.shadow.camera, ext = o.shadow || 9; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 0.5; sc.far = 40;
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
+    v.scene.add(sun); v.scene.add(sun.target);
+    // camera on an orbit around a target point
+    const tgt = new T.Vector3().fromArray(o.target || [0, 1, 0]);
+    let dist = o.dist || 10, yaw = o.yaw || 0, pitch = o.pitch != null ? o.pitch : 0.32;
+    const yaw0 = yaw, turn = o.turn != null ? o.turn : 0.5;
+    function place() {
+      v.camera.position.set(tgt.x + Math.sin(yaw) * Math.cos(pitch) * dist, tgt.y + Math.sin(pitch) * dist, tgt.z + Math.cos(yaw) * Math.cos(pitch) * dist);
+      v.camera.lookAt(tgt);
+    }
+    v.look = (t, d) => { if (t) tgt.fromArray(t); if (d) dist = d; place(); };
+    place();
+    v.stopDrag = turn ? dragTurn(box, (dx, dy) => {
+      yaw = Math.max(yaw0 - turn, Math.min(yaw0 + turn, yaw - dx * 0.008));
+      pitch = Math.max(0.05, Math.min(1.1, pitch + dy * 0.006)); place(); v.draw();
+    }, { k: 1 }) : () => {};
+    const baseStop = v.stop; v.stop = () => { v.stopDrag(); baseStop(); };
+    // narrow screens: step back so the whole scene fits
+    v.afterResize = (W, H) => { const a = W / H, fit = o.fit || 1.6; const k = a < fit ? fit / Math.max(0.6, a) : 1; dist = (o.dist || 10) * k; place(); };
+    // builders
+    const mats = {};
+    v.mat = (c, x) => { if (!x) { if (!mats[c]) mats[c] = new T.MeshStandardMaterial({ color: c, roughness: 0.7 }); return mats[c]; } return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7 }, x)); };
+    const mk = (geo, c, x) => { const m = new T.Mesh(geo, c && c.isMaterial ? c : v.mat(c, x)); m.castShadow = true; m.receiveShadow = true; return m; };
+    v.mesh = mk;
+    v.box = (w, h, d, c, x) => mk(new T.BoxGeometry(w, h, d), c, x);
+    v.sph = (r, c, x, seg) => mk(new T.SphereGeometry(r, seg || 24, Math.max(8, (seg || 24) >> 1)), c, x);
+    v.cyl = (a, b, h, c, x, seg) => mk(new T.CylinderGeometry(a, b, h, seg || 24), c, x);
+    v.cone = (r, h, c, x, seg) => mk(new T.ConeGeometry(r, h, seg || 20), c, x);
+    v.group = (parent) => { const g = new T.Group(); (parent || v.scene).add(g); return g; };
+    v.put = (parent, m, x, y, z) => { m.position.set(x || 0, y || 0, z || 0); (parent || v.scene).add(m); return m; };
+    v.ground = (w, d, c) => { const g = mk(new T.BoxGeometry(w, 0.3, d), c || 0xdfe8d0); g.position.y = -0.15; g.castShadow = false; v.scene.add(g); return g; };
+    // labels that follow objects
+    const tags = [];
+    const tw = document.createElement("div"); tw.className = "gl-tags"; box.append(tw);
+    const wp = new T.Vector3();
+    v.tag = (obj, text, dy, cls) => {
+      const e = document.createElement("span"); e.className = "gl-tag" + (cls ? " " + cls : ""); e.textContent = text; tw.append(e);
+      const t = { obj, e, dy: dy || 0 }; tags.push(t); return e;
+    };
+    v.after = () => {
+      const W = v.w(), H = v.h();
+      for (const t of tags) {
+        if (!t.obj.parent || !t.obj.visible || t.e.hidden) { t.e.style.opacity = 0; continue; }
+        t.obj.getWorldPosition(wp); wp.y += t.dy; wp.project(v.camera);
+        t.e.style.opacity = "";
+        t.e.style.transform = `translate(${((wp.x * 0.5 + 0.5) * W).toFixed(1)}px, ${((-wp.y * 0.5 + 0.5) * H).toFixed(1)}px) translate(-50%, -100%)`;
+      }
+    };
+    return v;
+  }
+  // a rounded "rock" or blob, jiggled so it looks hand-made
+  function lumpy(r, seed, amt) {
+    const T = window.THREE, g = new T.IcosahedronGeometry(r, 1), p = g.attributes.position, rr = rng(seed || 3), off = {};
+    for (let i = 0; i < p.count; i++) {
+      const k = `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`;
+      if (!off[k]) off[k] = 1 + (rr() - 0.5) * (amt || 0.25);
+      p.setXYZ(i, p.getX(i) * off[k], p.getY(i) * off[k], p.getZ(i) * off[k]);
+    }
+    g.computeVertexNormals(); return g;
+  }
+  // Replace a lab's mount with a 3D one; the 2D original stays as the fallback.
+  function upgrade(id, mount3d) {
+    const L = (window.LABS || []).find((l) => l.id === id);
+    if (!L) return;
+    L.mount2d = L.mount;
+    L.mount = function (root, api) {
+      if (ok()) {
+        try { return mount3d(root, api); } catch (e) { console.error(e); root.innerHTML = ""; }
+      }
+      return L.mount2d(root, api);
+    };
+  }
+
+  return { ok, view, stage, lumpy, upgrade, earthTexture, cloudTexture, moonTexture, glow, stars, planet, dragTurn, rng, reduced };
 })();

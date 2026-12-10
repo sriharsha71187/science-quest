@@ -20,10 +20,13 @@ Everything can be read aloud (built-in browser speech).
 ## 3D
 
 The home screen is a small 3D island he can spin, with one landmark per
-shelf. Day & Night Spinner, Moon Phase Finder and Particle Party are real 3D
-models: a lit, spinning Earth with "you" standing on it; the Moon orbiting
-Earth with a live view of it from Earth; and a glass box of particles he can
-turn around. Without WebGL these fall back to the original 2D versions.
+shelf. Every lesson's experiment is a 3D model he can turn by dragging: a lit
+spinning Earth, the Moon with a live view from Earth, a glass box of
+particles, a water cycle diorama, a hill in a rainstorm, a drop tower, a ramp
+and car, a circuit with flowing electricity, magnets, a flashlight and
+shadow, vibrating strings, a seesaw, growing plants, an energy pyramid, bird
+beaks, a beating heart, a stove and pan, and a material test stand. Without
+WebGL every lab falls back to its original 2D version.
 
 three.js is vendored as `js/vendor/three.min.js`, trimmed to the classes
 listed in `tools/three-entry.js`. Rebuild it with `tools/build-three.sh`.
@@ -56,8 +59,10 @@ It's a static site with no build step.
   explanation, try-at-home idea, and linked question ids.
 - `js/modules.js`: the shelves, and for each lesson the mission, the big idea,
   the key words and the card teaser.
-- `js/sq3d.js`, `js/hero3d.js`, `js/labs-3d.js`: the 3D helpers, the home
-  island, and the 3D versions of three labs.
+- `js/sq3d.js`: the 3D helpers (`Sq3D.stage()` builds a lab diorama,
+  `Sq3D.upgrade(id, mount3d)` swaps in a 3D lab and keeps the 2D one as
+  `mount2d`). `js/hero3d.js` is the home island. The 3D labs live in
+  `js/labs-3d.js` and `js/labs3d-*.js`.
 - `js/data.js`: the question bank used in "Think" steps, as
   `[id, grade, question, answer, [3 wrong choices], explanation]`.
 

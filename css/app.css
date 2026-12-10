@@ -243,7 +243,20 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .gl-box:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .gl-cap { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgb(255 201 40 / .18); color: #ffd34d; font: 600 .85rem var(--font-head); pointer-events: none; }
 .gl-cap::before { content: "← "; }
-.gl-tag { position: absolute; left: 0; top: 0; z-index: 1; padding: 2px 9px; border-radius: 999px; background: #ffc928; color: #13213a; font: 600 .85rem var(--font-head); pointer-events: none; transition: opacity .2s; }
+.gl-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.gl-tag { position: absolute; left: 0; top: 0; z-index: 1; padding: 3px 10px; border-radius: 999px; background: #fff; color: #13213a; font: 600 .85rem var(--font-head); white-space: nowrap; pointer-events: none; box-shadow: 0 2px 6px rgb(19 33 58 / .18); transition: opacity .2s; }
+.gl-tag.you { background: #ffc928; }
+.gl-tag.big { font-size: 1.05rem; padding: 4px 12px; }
+.gl-tag.dark { background: #13213a; color: #fff; }
+.gl-tag.num { background: none; box-shadow: none; padding: 0; font-size: .8rem; color: #5b6170; }
+.gl-tag.pole { min-width: 1.6em; text-align: center; padding: 1px 6px; color: #fff; }
+.gl-tag.pole.n { background: #e2463a; } .gl-tag.pole.s { background: #2a7de1; }
+.gl-day { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 2; padding: 4px 14px; border-radius: 999px; background: #13213a; color: #fff; font: 600 1.05rem var(--font-head); pointer-events: none; }
+.gl-bpm { position: absolute; right: 14px; top: 12px; z-index: 2; text-align: right; pointer-events: none; }
+.gl-box.scene.tall { aspect-ratio: 4 / 3.2; }
+@media (max-width: 560px) { .gl-box.scene { aspect-ratio: 4 / 3.3; } .gl-box.scene.tall { aspect-ratio: 1; } }
+.gl-box.scene { aspect-ratio: 16 / 10; width: 100%; max-height: 460px; background: #eaf6ff; }
+
 .gl-tag.away { opacity: .25; }
 .moon3d { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: center; }
 .orbit-box { aspect-ratio: 4 / 3; }
