@@ -9,17 +9,7 @@
  */
 (function () {
   const { el, anim } = window.Lab;
-  function upgrade(id, mount3d) {
-    const L = window.LABS.find((l) => l.id === id);
-    if (!L) return;
-    L.mount2d = L.mount;
-    L.mount = function (root, api) {
-      if (window.Sq3D && window.Sq3D.ok()) {
-        try { return mount3d(root, api); } catch (e) { console.error(e); root.innerHTML = ""; }
-      }
-      return L.mount2d(root, api);
-    };
-  }
+  const upgrade = (id, fn) => window.Sq3D.upgrade(id, fn);
   const D2R = Math.PI / 180;
 
   // ------------------------------------------------------------ Day & Night
@@ -62,7 +52,7 @@
     const head = new T.Mesh(new T.SphereGeometry(0.07, 12, 8), pinMat); head.position.y = 0.31; pin.add(head);
     const youGlow = S.glow(0xffd34d, 0.7); youGlow.position.y = 0.25; pin.add(youGlow);
     earth.add(pin);
-    const tag = el("span", { cls: "gl-tag" }, "You"); box.append(tag);
+    const tag = el("span", { cls: "gl-tag you" }, "You"); box.append(tag);
 
     function hourOf(a) { return ((a / 360) * 24 + 12) % 24; } // ang 0 = facing the Sun = noon
     function render() {

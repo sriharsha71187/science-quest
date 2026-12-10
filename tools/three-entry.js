@@ -6,6 +6,7 @@ export {
   SphereGeometry, IcosahedronGeometry, ConeGeometry, CylinderGeometry, BoxGeometry, TorusGeometry, PlaneGeometry, EdgesGeometry, BufferGeometry, BufferAttribute,
   MeshStandardMaterial, MeshBasicMaterial, PointsMaterial, SpriteMaterial, LineBasicMaterial,
   AmbientLight, HemisphereLight, DirectionalLight,
-  CanvasTexture, Raycaster, Vector2, Vector3, Plane,
-  SRGBColorSpace, ACESFilmicToneMapping, AdditiveBlending, BackSide, REVISION,
+  CanvasTexture, Raycaster, Vector2, Vector3, Plane, Shape, ExtrudeGeometry, LatheGeometry, TubeGeometry, CapsuleGeometry, DodecahedronGeometry, ShapeGeometry,
+  CatmullRomCurve3, QuadraticBezierCurve3, PointLight, SpotLight, MathUtils, CircleGeometry,
+  SRGBColorSpace, ACESFilmicToneMapping, AdditiveBlending, BackSide, DoubleSide, PCFSoftShadowMap, REVISION,
 } from "three";
