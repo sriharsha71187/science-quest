@@ -25,18 +25,23 @@ spinning Earth, the Moon with a live view from Earth, a glass box of
 particles, a water cycle diorama, a hill in a rainstorm, a drop tower, a ramp
 and car, a circuit with flowing electricity, magnets, a flashlight and
 shadow, vibrating strings, a seesaw, growing plants, an energy pyramid, bird
-beaks, a beating heart, a stove and pan, and a material test stand. Without
-WebGL every lab falls back to its original 2D version.
+beaks, a beating heart, a stove and pan, and a material test stand.
+
+Seven lessons were built in 3D from the start (`js/labs-more.js`): a life
+cycle turntable, a fossil dig through rock layers, a tilted Earth orbiting the
+Sun, the eight planets, a water tank for sink-or-float, a laser-and-mirror
+puzzle with a prism, and a tug of war. Without WebGL the older labs fall back
+to their original 2D version; the new ones show a short note instead.
 
 three.js is vendored as `js/vendor/three.min.js`, trimmed to the classes
 listed in `tools/three-entry.js`. Rebuild it with `tools/build-three.sh`.
 
 ## Lessons
 
-- **Living Things:** Sprout Lab, Food Chain Builder, Beak Buffet, Heartbeat Lab
-- **Earth & Sky:** Water Cycle Machine, Stop the Mudslide, Day & Night Spinner, Moon Phase Finder
-- **Stuff & Changes:** Heat It Up, Cool It Down; Particle Party; Umbrella Engineer
-- **Pushes, Pulls & Energy:** Drop Tower, Ramp Race, Seesaw Balancer, Magnet Mystery, Light It Up, Shadow Theater, Sound Strings
+- **Living Things:** Sprout Lab, Life Cycle Wheel, Food Chain Builder, Beak Buffet, Heartbeat Lab
+- **Earth & Sky:** Water Cycle Machine, Stop the Mudslide, Fossil Dig, Day & Night Spinner, Moon Phase Finder, Season Maker, Planet Parade
+- **Stuff & Changes:** Heat It Up, Cool It Down; Particle Party; Sink or Float; Umbrella Engineer
+- **Pushes, Pulls & Energy:** Drop Tower, Ramp Race, Seesaw Balancer, Magnet Mystery, Tug of War, Light It Up, Shadow Theater, Light Bender, Sound Strings
 
 Topics follow the Next Generation Science Standards (grades 2–4, as used in
 Washington State) and common elementary science topics.
@@ -62,7 +67,7 @@ It's a static site with no build step.
 - `js/sq3d.js`: the 3D helpers (`Sq3D.stage()` builds a lab diorama,
   `Sq3D.upgrade(id, mount3d)` swaps in a 3D lab and keeps the 2D one as
   `mount2d`). `js/hero3d.js` is the home island. The 3D labs live in
-  `js/labs-3d.js` and `js/labs3d-*.js`.
+  `js/labs-3d.js`, `js/labs3d-*.js` and `js/labs-more.js`.
 - `js/data.js`: the question bank used in "Think" steps, as
   `[id, grade, question, answer, [3 wrong choices], explanation]`.
 

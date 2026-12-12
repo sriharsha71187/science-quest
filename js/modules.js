@@ -6,10 +6,10 @@
  * words (each with a kid-level meaning he can tap to hear).
  */
 window.SHELVES = [
-  { id: "living", name: "Living Things", icon: "🌱", tint: "#e3f4e1", ink: "#2d6a2a", labs: ["sprout", "foodchain", "beaks", "heart"] },
-  { id: "earth", name: "Earth & Sky", icon: "🌎", tint: "#fde9d6", ink: "#8a4a12", labs: ["watercycle", "erosion", "daynight", "moon"] },
-  { id: "matter", name: "Stuff & Changes", icon: "🧊", tint: "#dcf1f4", ink: "#0d5f6b", labs: ["heat", "particles", "umbrella"] },
-  { id: "forces", name: "Pushes, Pulls & Energy", icon: "⚡", tint: "#ece6fb", ink: "#4f2f9e", labs: ["drop", "ramp", "lever", "magnet", "circuit", "shadow", "sound"] },
+  { id: "living", name: "Living Things", icon: "🌱", tint: "#e3f4e1", ink: "#2d6a2a", labs: ["sprout", "lifecycle", "foodchain", "beaks", "heart"] },
+  { id: "earth", name: "Earth & Sky", icon: "🌎", tint: "#fde9d6", ink: "#8a4a12", labs: ["watercycle", "erosion", "fossils", "daynight", "moon", "seasons", "planets"] },
+  { id: "matter", name: "Stuff & Changes", icon: "🧊", tint: "#dcf1f4", ink: "#0d5f6b", labs: ["heat", "particles", "float", "umbrella"] },
+  { id: "forces", name: "Pushes, Pulls & Energy", icon: "⚡", tint: "#ece6fb", ink: "#4f2f9e", labs: ["drop", "ramp", "lever", "magnet", "tug", "circuit", "shadow", "mirrors", "sound"] },
 ];
 
 window.MODULE_GUIDE = {
@@ -120,5 +120,47 @@ window.MODULE_GUIDE = {
     min: 5, look: "Pluck all three strings. Then try plucking hard.",
     big: "Sounds are made by vibrations: faster vibrations make higher sounds.",
     words: [["vibrate", "To shake back and forth very quickly."], ["pitch", "How high or low a sound is."], ["volume", "How loud or soft a sound is."]],
+  },
+  lifecycle: {
+    tease: "Where does a caterpillar go when it disappears?",
+    min: 5, look: "Spin the wheel through all four stages for a butterfly, a frog and a bean.",
+    big: "Living things go through a life cycle: they are born, grow, become adults and make new young.",
+    words: [["life cycle", "The stages a living thing goes through, from birth to making babies of its own."], ["larva", "The young stage of an insect, like a caterpillar."], ["pupa", "The resting stage where a caterpillar changes inside a chrysalis."], ["metamorphosis", "A big change in body shape as an animal grows up."]],
+  },
+  fossils: {
+    tease: "How do we know dinosaurs ever lived?",
+    min: 5, look: "Dig down through the rock layers and tap every fossil you uncover.",
+    big: "Fossils are clues from long ago, and the deeper the rock layer, the older the fossils in it.",
+    words: [["fossil", "The remains or print of a living thing from long, long ago, turned to stone."], ["layer", "A flat band of rock or mud that settled on top of older ones."], ["extinct", "When a kind of living thing has died out forever."]],
+  },
+  seasons: {
+    tease: "Why is summer hot if Earth is not closer to the Sun?",
+    min: 5, look: "Slide through the months and watch how high the Sun climbs and how long the day lasts.",
+    big: "Seasons happen because Earth is tilted, so each half takes turns leaning toward the Sun.",
+    words: [["tilt", "Leaning to one side instead of standing straight up."], ["axis", "The pretend line Earth spins around, from the North Pole to the South Pole."], ["orbit", "The path Earth takes around the Sun, once each year."]],
+  },
+  planets: {
+    tease: "Which planet is biggest, and which is hottest?",
+    min: 5, look: "Visit at least five planets by tapping them or using the planet buttons.",
+    big: "Eight planets orbit the Sun, and the closer a planet is, the faster it goes around.",
+    words: [["solar system", "The Sun and everything that travels around it."], ["planet", "A big round world that orbits a star."], ["star", "A giant ball of hot glowing gas, like our Sun."]],
+  },
+  float: {
+    tease: "Why does a huge ship float but a tiny pebble sinks?",
+    min: 5, look: "Drop at least five things in the tank. Find some that float and some that sink.",
+    big: "Whether something floats depends on what it is made of and its shape, not only on how big it is.",
+    words: [["float", "To stay on top of the water."], ["sink", "To drop down to the bottom of the water."], ["shape", "The form of an object; a flat boat shape helps foil float."]],
+  },
+  mirrors: {
+    tease: "Can you steer a beam of light around a wall?",
+    min: 6, look: "Turn the mirrors until the light beam reaches the treasure. Then try the prism.",
+    big: "Light travels in straight lines, and mirrors bounce it to new directions.",
+    words: [["reflect", "When light bounces off a surface, like a mirror."], ["beam", "A narrow line of light."], ["prism", "A clear block that splits white light into a rainbow."]],
+  },
+  tug: {
+    tease: "Why does nobody move when both teams pull hard?",
+    min: 4, look: "Make the teams equal and pull. Then make one team bigger and pull again.",
+    big: "Balanced forces keep things still; unbalanced forces make things move toward the stronger push or pull.",
+    words: [["force", "A push or a pull."], ["balanced", "When forces are equal, so nothing changes."], ["unbalanced", "When one force is stronger, so things start to move."]],
   },
 };
