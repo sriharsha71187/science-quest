@@ -201,7 +201,21 @@ window.Sq3D = (function () {
       yaw = Math.max(yaw0 - turn, Math.min(yaw0 + turn, yaw - dx * 0.008));
       pitch = Math.max(0.05, Math.min(1.1, pitch + dy * 0.006)); place(); v.draw();
     }, { k: 1 }) : () => {};
-    const baseStop = v.stop; v.stop = () => { v.stopDrag(); baseStop(); };
+    const baseStop = v.stop; v.stop = () => { v.stopDrag(); box.removeEventListener("pointerdown", tapDown); box.removeEventListener("pointerup", tapUp); baseStop(); };
+    // taps (a press that barely moved) can pick 3D objects: v.onTap((hit, e) => ...)
+    const taps = [], ray = new T.Raycaster(), ptr = new T.Vector2(); let tx = 0, ty = 0;
+    const tapDown = (e) => { tx = e.clientX; ty = e.clientY; };
+    const tapUp = (e) => {
+      if (Math.abs(e.clientX - tx) + Math.abs(e.clientY - ty) > 8 || !taps.length) return;
+      const rc = v.canvas.getBoundingClientRect();
+      ptr.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+      ray.setFromCamera(ptr, v.camera);
+      for (const t of taps) { const hits = ray.intersectObjects(t.list(), true); t.cb(hits[0] || null, e); }
+    };
+    box.addEventListener("pointerdown", tapDown); box.addEventListener("pointerup", tapUp);
+    v.onTap = (list, cb) => taps.push({ list: typeof list === "function" ? list : () => list, cb });
+    // which of `roots` contains this hit object?
+    v.owner = (hit, roots) => { let o = hit && hit.object; while (o) { if (roots.includes(o)) return o; o = o.parent; } return null; };
     // narrow screens: step back so the whole scene fits
     v.afterResize = (W, H) => { const a = W / H, fit = o.fit || 1.6; const k = a < fit ? fit / Math.max(0.6, a) : 1; dist = (o.dist || 10) * k; place(); };
     // builders

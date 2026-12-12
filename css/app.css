@@ -218,6 +218,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .sort > div { border-radius: 16px; padding: 10px 12px; background: var(--tint); }
 .sort b { font-family: var(--font-head); font-weight: 600; }
 .sort p { font-size: 1.7rem; margin: 4px 0 0; min-height: 1.4em; }
+.sort p.small { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .state-name { text-align: center; font: 600 1.6rem var(--font-head); margin: 6px 0 0; }
 .data { width: 100%; border-collapse: collapse; font-size: .95rem; margin-top: 10px; background: #fff; }
 .data th, .data td { border: 1px solid var(--line); padding: 8px; text-align: left; }
