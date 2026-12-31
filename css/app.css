@@ -332,3 +332,15 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .fine { color: var(--ink-3); font-size: .95rem; margin-top: 18px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* new labs: eclipse sky view, telescope eyepiece, rover drive pad, timers */
+.ecl { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 8px; font: 600 .9rem var(--font-head); color: var(--ink-2); }
+.ecl svg { width: 84px; height: 84px; flex: none; }
+.ecl-sky { fill: #8fd0ff; transition: fill .3s; } .ecl-sun { fill: #ffd34d; } .ecl-moon { fill: #0d1020; transition: fill .3s; }
+.eyepiece { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s ease-out; background: radial-gradient(circle at 50% 50%, transparent 0 34%, rgb(0 0 0 / .85) 36%, #000 60%); }
+.eyepiece.on { opacity: 1; }
+.pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-areas: ". f ." "l b r"; gap: 6px; justify-content: center; }
+.pad .btn { min-height: 52px; padding: 0; font-size: 1.4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad .pad-f { grid-area: f; } .pad .pad-l { grid-area: l; } .pad .pad-r { grid-area: r; } .pad .pad-b { grid-area: b; }
+.lab-ctl .timer { text-align: center; font-size: 1.2rem; min-height: 1.4em; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }

@@ -366,6 +366,15 @@ const MORE = {
     ["sp26", 4, "Why does the Sun look so much bigger and brighter than other stars?", "It is much closer to us", ["It is the biggest star", "Other stars are dimmer lamps", "It is a planet"], "The Sun is a medium-size star. Many stars are much bigger but super far away."],
     ["sp27", 3, "Why do shadows change length during the day?", "The Sun's position in the sky changes", ["Objects grow", "Light gets tired", "The ground moves"], "At noon the Sun is high and shadows are short. In the evening they stretch long."],
     ["sp28", 4, "What keeps the planets going around the Sun?", "The Sun's gravity", ["Wind in space", "Magnets", "Rocket engines"], "Gravity pulls planets toward the Sun while they zoom sideways, so they curve around it."],
+    ["sp29", 2, "Why can astronauts jump so high on the Moon?", "The Moon's gravity is weaker than Earth's", ["They wear spring shoes", "There is wind on the Moon", "The Moon spins fast"], "The Moon is much smaller than Earth, so it pulls only about one sixth as hard."],
+    ["sp30", 2, "What is special about Polaris, the North Star?", "It stays almost still while the sky turns around it", ["It is the closest star", "It is the biggest star", "It only shines in summer"], "Polaris sits almost right above the North Pole, so the sky seems to spin around it and it always shows north."],
+    ["sp31", 3, "Why does the Moon have so many more craters than Earth?", "It has no air or weather to protect it or wipe craters away", ["Moon rocks are softer", "Astronauts dug them", "Earth is farther from space rocks"], "Earth's air burns up small space rocks, and wind, water and plants slowly erase craters. The Moon has none of that."],
+    ["sp32", 3, "How does a rocket push itself up into the sky?", "It pushes hot gas down, and the gas pushes the rocket up", ["Its wings lift it", "It floats like a balloon", "The wind blows it up"], "Every push has an equal push back. Blasting gas down sends the rocket up."],
+    ["sp34", 3, "Which way does a comet's tail point?", "Away from the Sun", ["Toward the Sun", "Always behind the comet", "Toward Earth"], "Sunlight and the wind of tiny bits streaming from the Sun push the tail away from the Sun."],
+    ["sp35", 2, "Why is Mars called the Red Planet?", "Its dust has rusty iron in it", ["It is on fire", "It is covered in red plants", "It is the hottest planet"], "Iron in Mars's rocks and dust has rusted, giving it a red-orange color."],
+    ["sp36", 3, "What do rovers on Mars look for?", "Signs of water and clues about life long ago", ["Gold and diamonds", "Martian cities", "Lost astronauts"], "Rovers found old riverbeds, round pebbles and ice, which show Mars once had water."],
+    ["sp37", 4, "Why doesn't the Space Station fall down to Earth?", "It moves sideways so fast that it keeps falling around Earth", ["There is no gravity in space", "Big balloons hold it up", "It is tied to a tower"], "The Space Station is always falling, but it zooms sideways about 8 kilometers every second, so it falls around Earth: an orbit."],
+    ["sp38", 3, "About how many Earths could line up across the Sun?", "About 109", ["About 2", "About 10", "About 1,000,000"], "The Sun is so big that 109 Earths would fit across it, and about a million could fit inside."],
   ],
   matter: [
     ["ma21", 3, "When sugar dissolves in water, where does it go?", "It breaks into tiny bits that spread in the water", ["It vanishes forever", "It turns into salt", "It sinks and hides"], "The sugar is still there. Taste it! If the water evaporates, sugar crystals are left behind."],
@@ -378,6 +387,7 @@ const MORE = {
     ["fo19", 4, "A faster ball hits a wall. What is different compared to a slow ball?", "It has more energy, so it hits harder", ["It has less energy", "It has no energy", "It stops before it hits"], "The faster an object moves, the more energy it has."],
     ["fo20", 4, "When two cars bump, what happens to their energy?", "Some changes to sound, heat and motion", ["It disappears", "It becomes water", "It doubles"], "In a collision, energy moves between objects and turns into sound and heat."],
     ["fo21", 3, "A swing goes back and forth in a pattern. What can you predict?", "Where it will be next", ["The color it will turn", "When it will melt", "Nothing"], "Patterns of motion let us predict what comes next. A pendulum's swing is very regular."],
+    ["fo22", 3, "How does a pulley with more wheels help you lift a heavy load?", "You pull with less force, but pull more rope", ["The load gets lighter", "You don't have to pull at all", "It makes the load float"], "More pulley wheels share the load, so each pull is easier, but you have to pull a longer length of rope."],
   ],
   electric: [
     ["el14", 3, "Why does a magnet pick up a paper clip without touching it?", "Magnetic force works from a distance", ["The clip jumps", "Glue in the air", "Gravity pushes it up"], "Magnetic, electric and gravity forces can act without touching. Closer means stronger."],
@@ -387,6 +397,7 @@ const MORE = {
   lightsound: [
     ["ls17", 4, "What is a wave?", "A repeating up-and-down pattern that carries energy", ["A kind of rock", "A cloud", "A magnet"], "Water, sound and light all travel in waves. Waves move energy, not the water itself."],
     ["ls18", 4, "What is the top of a wave called?", "Crest", ["Trough", "Fulcrum", "Axle"], "The bottom is the trough. The distance from crest to crest is the wavelength."],
+    ["ls21", 4, "A rubber duck floats on a wave. What does the duck do as the wave passes?", "It bobs up and down but mostly stays in place", ["It rides the wave to shore fast", "It sinks", "It spins in circles"], "A wave carries energy, not the water itself, so floating things mostly move up and down as it passes."],
     ["ls19", 4, "What is a code like Morse code used for?", "Sending information with patterns", ["Making rain", "Growing plants", "Building ramps"], "Phones and the internet send information as patterns of signals, like a high-tech Morse code."],
     ["ls20", 4, "Where does a car's energy come from?", "The fuel or battery", ["The tires", "The radio", "The paint"], "Cars turn stored energy in gasoline or batteries into motion, heat and sound."],
   ],

@@ -30,7 +30,7 @@ beaks, a beating heart, a stove and pan, and a material test stand.
 Seven lessons were built in 3D from the start (`js/labs-more.js`): a life
 cycle turntable, a fossil dig through rock layers, a tilted Earth orbiting the
 Sun, the eight planets, a water tank for sink-or-float, a laser-and-mirror
-puzzle with a prism, and a tug of war. Without WebGL the older labs fall back
+puzzle with a prism, and a tug of war. Twenty-five more followed in `js/labs-space.js` (ten space and astronomy labs), `js/labs-wild.js` (living things, earth and weather) and `js/labs-make.js` (matter, forces and energy). Without WebGL the older labs fall back
 to their original 2D version; the new ones show a short note instead.
 
 three.js is vendored as `js/vendor/three.min.js`, trimmed to the classes
@@ -38,10 +38,13 @@ listed in `tools/three-entry.js`. Rebuild it with `tools/build-three.sh`.
 
 ## Lessons
 
-- **Living Things:** Sprout Lab, Life Cycle Wheel, Food Chain Builder, Beak Buffet, Heartbeat Lab
-- **Earth & Sky:** Water Cycle Machine, Stop the Mudslide, Fossil Dig, Day & Night Spinner, Moon Phase Finder, Season Maker, Planet Parade
-- **Stuff & Changes:** Heat It Up, Cool It Down; Particle Party; Sink or Float; Umbrella Engineer
-- **Pushes, Pulls & Energy:** Drop Tower, Ramp Race, Seesaw Balancer, Magnet Mystery, Tug of War, Light It Up, Shadow Theater, Light Bender, Sound Strings
+50 lessons on five shelves:
+
+- **Living Things:** Sprout Lab, Life Cycle Wheel, Bee Buddy, Food Chain Builder, Habitat Match, Hide and Seek, Beak Buffet, Heartbeat Lab, Bone Builder
+- **Earth & Weather:** Water Cycle Machine, Stop the Mudslide, Fossil Dig, Volcano Lab, Shake Table, Weather Station
+- **Space & Stars:** Day & Night Spinner, Moon Phase Finder, Season Maker, Eclipse Lineup, Planet Parade, How Big Is the Sun?, Moon Jump, Crater Maker, Mars Rover, Comet Chaser, Star Connect, Telescope Lookout, Rocket Launch, Orbit Launcher
+- **Stuff & Changes:** Heat It Up, Cool It Down; Particle Party; Sugar Race; Mix & Separate; Sink or Float; Umbrella Engineer; Build It Again; Recycle Sorter
+- **Pushes, Pulls & Energy:** Drop Tower, Ramp Race, Seesaw Balancer, Magnet Mystery, Tug of War, Bumper Carts, Pulley Power, Light It Up, Wind Power, Shadow Theater, Light Bender, Sound Strings, Wave Pool
 
 Topics follow the Next Generation Science Standards (grades 2–4, as used in
 Washington State) and common elementary science topics.
@@ -67,7 +70,7 @@ It's a static site with no build step.
 - `js/sq3d.js`: the 3D helpers (`Sq3D.stage()` builds a lab diorama,
   `Sq3D.upgrade(id, mount3d)` swaps in a 3D lab and keeps the 2D one as
   `mount2d`). `js/hero3d.js` is the home island. The 3D labs live in
-  `js/labs-3d.js`, `js/labs3d-*.js` and `js/labs-more.js`.
+  `js/labs-3d.js`, `js/labs3d-*.js`, `js/labs-more.js`, `js/labs-space.js`, `js/labs-wild.js` and `js/labs-make.js`.
 - `js/data.js`: the question bank used in "Think" steps, as
   `[id, grade, question, answer, [3 wrong choices], explanation]`.
 

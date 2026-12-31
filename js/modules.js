@@ -6,10 +6,11 @@
  * words (each with a kid-level meaning he can tap to hear).
  */
 window.SHELVES = [
-  { id: "living", name: "Living Things", icon: "🌱", tint: "#e3f4e1", ink: "#2d6a2a", labs: ["sprout", "lifecycle", "foodchain", "beaks", "heart"] },
-  { id: "earth", name: "Earth & Sky", icon: "🌎", tint: "#fde9d6", ink: "#8a4a12", labs: ["watercycle", "erosion", "fossils", "daynight", "moon", "seasons", "planets"] },
-  { id: "matter", name: "Stuff & Changes", icon: "🧊", tint: "#dcf1f4", ink: "#0d5f6b", labs: ["heat", "particles", "float", "umbrella"] },
-  { id: "forces", name: "Pushes, Pulls & Energy", icon: "⚡", tint: "#ece6fb", ink: "#4f2f9e", labs: ["drop", "ramp", "lever", "magnet", "tug", "circuit", "shadow", "mirrors", "sound"] },
+  { id: "living", name: "Living Things", icon: "🌱", tint: "#e3f4e1", ink: "#2d6a2a", labs: ["sprout", "lifecycle", "pollinate", "foodchain", "habitats", "camouflage", "beaks", "heart", "skeleton"] },
+  { id: "earth", name: "Earth & Weather", icon: "🌎", tint: "#fde9d6", ink: "#8a4a12", labs: ["watercycle", "erosion", "fossils", "volcano", "quake", "weather"] },
+  { id: "space", name: "Space & Stars", icon: "🚀", tint: "#e3e7f8", ink: "#27357f", labs: ["daynight", "moon", "seasons", "eclipse", "planets", "sunsize", "gravity", "craters", "rover", "comet", "stars", "telescope", "rocket", "orbit"] },
+  { id: "matter", name: "Stuff & Changes", icon: "🧊", tint: "#dcf1f4", ink: "#0d5f6b", labs: ["heat", "particles", "dissolve", "mixtures", "float", "umbrella", "bricks", "recycle"] },
+  { id: "forces", name: "Pushes, Pulls & Energy", icon: "⚡", tint: "#ece6fb", ink: "#4f2f9e", labs: ["drop", "ramp", "lever", "magnet", "tug", "bumper", "pulley", "circuit", "windmill", "shadow", "mirrors", "sound", "waves"] },
 ];
 
 window.MODULE_GUIDE = {
@@ -162,5 +163,155 @@ window.MODULE_GUIDE = {
     min: 4, look: "Make the teams equal and pull. Then make one team bigger and pull again.",
     big: "Balanced forces keep things still; unbalanced forces make things move toward the stronger push or pull.",
     words: [["force", "A push or a pull."], ["balanced", "When forces are equal, so nothing changes."], ["unbalanced", "When one force is stronger, so things start to move."]],
+  },
+  sunsize: {
+    tease: "Is the Sun small, or just far away?",
+    min: 5, look: "Line up Earths across the Sun, then fly far away and watch it shrink to a dot.",
+    big: "The Sun is a giant star; it looks small only because it is far away.",
+    words: [["star", "A giant ball of hot glowing gas, like our Sun."], ["distance", "How far apart two things are."], ["diameter", "How wide something is, straight across its middle."]],
+  },
+  gravity: {
+    tease: "Where could you jump over a car?",
+    min: 4, look: "Jump on at least three different worlds and compare how high you go.",
+    big: "Gravity pulls things down, and bigger, heavier worlds pull harder.",
+    words: [["gravity", "The pull that a planet or moon has on things near it."], ["weight", "How hard gravity pulls on you."], ["astronaut", "A person trained to travel into space."]],
+  },
+  stars: {
+    tease: "Can you find north using the stars?",
+    min: 6, look: "Connect two star pictures, then spin the Earth and watch the sky turn.",
+    big: "Star patterns stay the same, and they seem to move because Earth spins.",
+    words: [["constellation", "A group of stars that makes a picture in the sky."], ["Polaris", "The North Star, which stays almost still all night."], ["rotate", "To spin around."]],
+  },
+  craters: {
+    tease: "Why is the Moon covered in holes?",
+    min: 5, look: "Make at least four craters with different-size space rocks.",
+    big: "Space rocks blast craters, and with no air or weather the Moon's craters last for ages.",
+    words: [["crater", "A round hole made when a space rock crashes into the ground."], ["asteroid", "A big rock that travels around the Sun."], ["impact", "When one thing crashes hard into another."]],
+  },
+  rocket: {
+    tease: "How does a rocket fly with nothing to push on?",
+    min: 5, look: "Launch with a small tank and a huge tank. Which one reaches orbit?",
+    big: "A rocket pushes gas down so the gas pushes it up, and it must go sideways fast to stay in orbit.",
+    words: [["thrust", "The push that moves a rocket forward."], ["orbit", "A path that goes around and around a planet or star."], ["fuel", "Stuff that is burned to make energy."]],
+  },
+  eclipse: {
+    tease: "How can the day turn dark for a few minutes?",
+    min: 5, look: "Move the Moon to make a solar eclipse and a lunar eclipse.",
+    big: "Eclipses happen when the Sun, Earth and Moon line up and one makes a shadow on the other.",
+    words: [["solar eclipse", "When the Moon blocks the Sun's light from reaching Earth."], ["lunar eclipse", "When Earth's shadow covers the Moon."], ["shadow", "A dark shape made when something blocks light."]],
+  },
+  comet: {
+    tease: "Why do comets have glowing tails?",
+    min: 4, look: "Follow the comet close to the Sun and far away. Watch its tail.",
+    big: "A comet is an icy ball whose tail grows near the Sun and always points away from it.",
+    words: [["comet", "A ball of ice, dust and rock that orbits the Sun."], ["tail", "The long glowing stream of gas and dust behind a comet."], ["orbit", "A path around the Sun."]],
+  },
+  rover: {
+    tease: "What are robots finding on Mars?",
+    min: 6, look: "Drive the rover to at least three sample spots and take samples.",
+    big: "Mars is red from rusty dust, and rovers found signs that it once had water.",
+    words: [["rover", "A robot vehicle that explores another world."], ["sample", "A small bit of something, collected to study."], ["rust", "The red-orange coating that forms when iron meets water and air."]],
+  },
+  orbit: {
+    tease: "Why doesn't the Space Station fall down?",
+    min: 5, look: "Fire the cannon slowly, then at orbit speed. What's different?",
+    big: "An orbit is falling around a planet while moving sideways very fast.",
+    words: [["orbit", "A curved path around a planet, moon or star."], ["satellite", "Something that orbits a planet, like the Moon or a space station."], ["gravity", "The pull that keeps things falling toward Earth."]],
+  },
+  telescope: {
+    tease: "What did Galileo see that nobody had seen before?",
+    min: 5, look: "Look at four sky objects through the telescope.",
+    big: "Telescopes gather light so faraway things look bigger and brighter.",
+    words: [["telescope", "A tool that makes faraway things look closer and brighter."], ["galaxy", "A giant group of billions of stars."], ["lens", "A curved piece of glass that bends light."]],
+  },
+  pollinate: {
+    tease: "Why do flowers want bees to visit?",
+    min: 5, look: "Fly the bee between flowers of the same kind until three fruits grow.",
+    big: "Bees carry pollen from flower to flower, and pollinated flowers grow fruit and seeds.",
+    words: [["pollen", "Yellow dust made by flowers that helps make seeds."], ["nectar", "Sweet juice in flowers that bees drink."], ["pollinate", "To carry pollen from one flower to another."]],
+  },
+  habitats: {
+    tease: "Why can't a polar bear live in the desert?",
+    min: 5, look: "Send six animals to the home that fits them best.",
+    big: "Animals have body parts and behaviors that help them live in their own habitat.",
+    words: [["habitat", "The natural home where a plant or animal lives."], ["adaptation", "A body part or behavior that helps a living thing survive."], ["climate", "The usual weather of a place."]],
+  },
+  camouflage: {
+    tease: "How do moths hide from hungry birds?",
+    min: 5, look: "Be a bird and catch moths on light bark, then on dark bark.",
+    big: "Animals whose colors match their surroundings are harder to find, so they survive.",
+    words: [["camouflage", "Colors or shapes that help an animal blend in."], ["predator", "An animal that hunts other animals."], ["survive", "To stay alive."]],
+  },
+  skeleton: {
+    tease: "What holds your body up?",
+    min: 5, look: "Build the skeleton bone by bone, then make it move.",
+    big: "Bones give your body its shape and protect it, and muscles pull on bones so you can move.",
+    words: [["skeleton", "All the bones in your body, joined together."], ["joint", "A place where two bones meet and can bend."], ["skull", "The bones that protect your brain."]],
+  },
+  volcano: {
+    tease: "What's inside a volcano?",
+    min: 5, look: "Build up the pressure until the volcano erupts, then watch the lava cool.",
+    big: "Volcanoes erupt melted rock from deep inside Earth, and it cools into new rock.",
+    words: [["magma", "Melted rock under the ground."], ["lava", "Melted rock that comes out of a volcano."], ["erupt", "To burst out suddenly."]],
+  },
+  quake: {
+    tease: "Can you build a tower that survives an earthquake?",
+    min: 6, look: "Build a tower, shake it hard, then improve your design and test again.",
+    big: "Engineers test designs to make buildings that stay up in earthquakes.",
+    words: [["earthquake", "A sudden shaking of the ground."], ["engineer", "A person who designs and builds things to solve problems."], ["brace", "A support that makes something stronger and stiffer."]],
+  },
+  weather: {
+    tease: "How do scientists measure the weather?",
+    min: 5, look: "Pick a kind of day and read all four weather tools.",
+    big: "Weather tools measure temperature, wind and rain so we can describe and predict weather.",
+    words: [["thermometer", "A tool that measures how hot or cold it is."], ["wind vane", "A tool that shows which way the wind blows."], ["rain gauge", "A tool that measures how much rain fell."], ["anemometer", "A tool with spinning cups that measures wind speed."]],
+  },
+  mixtures: {
+    tease: "Can you un-mix sand, iron and salt water?",
+    min: 6, look: "Use the magnet, the filter and the heat lamp to get all three back.",
+    big: "A mixture can be separated because each part has different properties.",
+    words: [["mixture", "Two or more things mixed together that can be pulled apart again."], ["filter", "Something with tiny holes that lets liquid through but catches solids."], ["evaporate", "When liquid water turns into a gas and floats away."]],
+  },
+  dissolve: {
+    tease: "Does sugar disappear in water?",
+    min: 5, look: "Race a sugar cube in cold water against one in hot water. Try stirring too.",
+    big: "Sugar dissolves into tiny bits you can't see, and heat and stirring make it faster.",
+    words: [["dissolve", "To break into tiny pieces that spread through a liquid."], ["solution", "A liquid with something dissolved in it."], ["fair test", "Changing only one thing at a time."]],
+  },
+  bricks: {
+    tease: "Can a house become a boat?",
+    min: 4, look: "Take the house apart and build something new with the very same pieces.",
+    big: "Objects can be taken apart and their pieces built into something new.",
+    words: [["build", "To put pieces together to make something."], ["piece", "A small part of a bigger thing."], ["design", "A plan for how something will look and work."]],
+  },
+  recycle: {
+    tease: "Where does each piece of trash belong?",
+    min: 4, look: "Sort eight things into the right bins.",
+    big: "Sorting and recycling turns old materials into new things and saves resources.",
+    words: [["recycle", "To turn used things into new things."], ["compost", "Food scraps that rot into rich soil."], ["material", "What something is made of, like paper, metal or glass."]],
+  },
+  pulley: {
+    tease: "How do cranes lift such heavy loads?",
+    min: 5, look: "Lift the crate with one pulley wheel, then with more. Compare the pull.",
+    big: "Pulleys make lifting easier: more wheels mean less force but more rope to pull.",
+    words: [["pulley", "A wheel with a rope around it that helps lift things."], ["force", "A push or a pull."], ["load", "The thing being lifted or moved."]],
+  },
+  windmill: {
+    tease: "Can wind light up a town?",
+    min: 4, look: "Change the wind and the blades until every house lights up.",
+    big: "Wind turbines change the energy of moving air into electricity.",
+    words: [["turbine", "A machine with blades that spin to make electricity."], ["renewable", "Something that won't run out, like wind and sunlight."], ["energy", "What makes things move, light up or heat up."]],
+  },
+  bumper: {
+    tease: "What happens to energy when things crash?",
+    min: 5, look: "Crash the carts at different speeds and weights.",
+    big: "When things collide, energy moves from one to the other, and faster means more energy.",
+    words: [["collide", "To crash into something."], ["energy", "The ability to move or change things."], ["speed", "How fast something moves."]],
+  },
+  waves: {
+    tease: "Does a wave carry the water with it?",
+    min: 4, look: "Make small and big waves, slow and fast. Watch the duck.",
+    big: "Waves carry energy, not the water, and have a height and a spacing you can change.",
+    words: [["wave", "A moving up-and-down pattern that carries energy."], ["crest", "The top of a wave."], ["wavelength", "The distance from one crest to the next."]],
   },
 };

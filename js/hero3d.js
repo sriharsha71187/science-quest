@@ -1,6 +1,6 @@
 /* Science Quest — the home island.
  * A small floating island in 3D with one landmark for each shelf: a garden
- * (Living Things), a rainy mountain (Earth & Sky), an ice cube and a flask
+ * (Living Things), a rainy mountain (Earth & Weather), a rocket (Space & Stars), an ice cube and a flask
  * (Stuff & Changes) and a magnet with a light bulb (Pushes, Pulls & Energy).
  * Drag to spin it; each landmark has a real button that follows it around,
  * so it works with a keyboard and a screen reader too.
@@ -45,7 +45,7 @@ window.Hero3D = (function () {
       marks.push({ id, g, anchor, ang, hover: 0 });
     }
     // Living Things: two trees and a flower
-    landmark("living", Math.PI * 0.75, (g) => {
+    landmark("living", Math.PI * 0.65, (g) => {
       const tree = (x, z, s) => {
         add(g, new T.CylinderGeometry(0.09 * s, 0.12 * s, 0.6 * s, 6), std(0x8a5a2b), x, 0.3 * s, z);
         add(g, rough(new T.IcosahedronGeometry(0.5 * s, 0), 0.08), std(0x2f9a46), x, 0.85 * s, z);
@@ -55,8 +55,8 @@ window.Hero3D = (function () {
       add(g, new T.CylinderGeometry(0.025, 0.025, 0.4, 5), std(0x2d6a2a), 0.35, 0.2, -0.45);
       add(g, new T.IcosahedronGeometry(0.12, 0), std(0xff6fae), 0.35, 0.44, -0.45);
     });
-    // Earth & Sky: a snowy mountain with a rain cloud
-    landmark("earth", Math.PI * 0.25 + Math.PI, (g) => {
+    // Earth & Weather: a snowy mountain with a rain cloud
+    landmark("earth", Math.PI * 1.05, (g) => {
       add(g, rough(new T.ConeGeometry(0.95, 1.7, 7, 2), 0.1), std(0x8c8a84), 0, 0.85, 0);
       add(g, new T.ConeGeometry(0.42, 0.62, 7), std(0xffffff), 0, 1.41, 0);
       add(g, rough(new T.ConeGeometry(0.6, 1.0, 6, 1), 0.08), std(0x7b7a74), 0.7, 0.5, 0.3);
@@ -78,8 +78,22 @@ window.Hero3D = (function () {
       g.userData.tick = (t) => bubbles.forEach((b, i) => { const k = (t * 0.6 + i * 0.25) % 1; b.position.y = 0.75 + k * 0.9; b.position.x = 0.45 + Math.sin(t * 3 + i) * 0.05; b.scale.setScalar(1 - k * 0.6); });
       void bulb;
     });
+    // Space & Stars: a rocket on its launch pad and a little telescope
+    landmark("space", Math.PI * 1.45, (g) => {
+      add(g, new T.CylinderGeometry(0.62, 0.7, 0.14, 12), std(0x8a8f9c, { metalness: 0.3 }), 0, 0.07, 0);
+      const rk = new T.Group(); rk.position.set(0, 0.14, 0); g.add(rk);
+      add(rk, new T.CylinderGeometry(0.2, 0.24, 1.05, 16), std(0xf4f1ea, { flatShading: false, roughness: 0.4 }), 0, 0.72, 0);
+      add(rk, new T.ConeGeometry(0.2, 0.42, 16), std(0xe2392d, { flatShading: false, roughness: 0.4 }), 0, 1.45, 0);
+      add(rk, new T.CylinderGeometry(0.09, 0.09, 0.03, 16), std(0x2a7de1, { flatShading: false, emissive: 0x16408a, emissiveIntensity: 0.5 }), 0, 0.95, 0.2).rotation.x = Math.PI / 2;
+      for (let i = 0; i < 3; i++) { const f = add(rk, new T.BoxGeometry(0.04, 0.34, 0.26), std(0xe2392d), Math.cos(i * 2.094) * 0.24, 0.32, Math.sin(i * 2.094) * 0.24); f.rotation.y = -i * 2.094; }
+      const flame = add(rk, new T.ConeGeometry(0.13, 0.36, 12), new T.MeshBasicMaterial({ color: 0xffb02e }), 0, 0.02, 0); flame.rotation.x = Math.PI;
+      const tel = new T.Group(); tel.position.set(0.55, 0.14, 0.35); g.add(tel);
+      [-0.1, 0.1].forEach((x) => { const l = add(tel, new T.CylinderGeometry(0.015, 0.015, 0.34, 5), std(0x3b3f4a), x, 0.16, 0); l.rotation.z = x * 2; });
+      const tube = add(tel, new T.CylinderGeometry(0.06, 0.08, 0.42, 12), std(0x2b3a8f, { flatShading: false }), 0, 0.42, 0); tube.rotation.z = -0.7;
+      g.userData.tick = (t) => { const k = 0.75 + Math.sin(t * 18) * 0.15 + Math.sin(t * 7) * 0.1; flame.scale.set(1, k, 1); rk.position.y = 0.14 + Math.abs(Math.sin(t * 1.3)) * 0.02; };
+    });
     // Pushes, Pulls & Energy: a horseshoe magnet and a light bulb
-    landmark("forces", Math.PI * 1.75, (g) => {
+    landmark("forces", Math.PI * 1.85, (g) => {
       const mag = new T.Group(); mag.position.set(-0.3, 0.62, 0); mag.rotation.set(0, 0.6, Math.PI); g.add(mag);
       add(mag, new T.TorusGeometry(0.4, 0.14, 10, 20, Math.PI), std(0xe2392d, { flatShading: false, roughness: 0.4 }));
       add(mag, new T.CylinderGeometry(0.14, 0.14, 0.34, 12), std(0xd8dde6, { metalness: 0.6, roughness: 0.3, flatShading: false }), 0.4, -0.17, 0);

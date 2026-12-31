@@ -1,4 +1,4 @@
-/* Science Quest — 3D versions of the Earth & Sky labs (Water Cycle, Mudslide).
+/* Science Quest — 3D versions of the Earth & Weather labs (Water Cycle, Mudslide).
  * Same missions, controls and finish rules as js/labs-earth.js, drawn as
  * little 3D dioramas. Without WebGL the 2D versions run.
  */
